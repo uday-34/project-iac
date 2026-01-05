@@ -16,6 +16,9 @@ terraform.tfvars
 *.tfvars
 *.tfvars.json
 
+# Allow committing terraform.tfvars when desired
+!**/terraform.tfvars
+
 # CLI config
 .terraformrc
 terraform.rc
