@@ -1,0 +1,55 @@
+# Example: ALB Ingress with path-based routing for multiple backend services.
+#
+# Prereqs:
+# - AWS Load Balancer Controller installed in the cluster (foundation stack)
+# - Each backend exposed as a Kubernetes Service (usually type ClusterIP)
+# - Public subnets available for internet-facing ALB
+#
+# Apply:
+#   kubectl apply -f alb-path-routing-ingress.yaml.example
+#
+# Test:
+#   Open: http://<ALB_HOSTNAME>/api
+#
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-gateway
+  namespace: default
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+
+    # Optional but recommended: pin to your known public subnets.
+    # If you omit this, ALB Controller relies on subnet tags.
+    # alb.ingress.kubernetes.io/subnets: subnet-aaa,subnet-bbb
+
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: api-service
+                port:
+                  number: 80
+
+          - path: /service1
+            pathType: Prefix
+            backend:
+              service:
+                name: service1
+                port:
+                  number: 80
+
+          - path: /service2
+            pathType: Prefix
+            backend:
+              service:
+                name: service2
+                port:
+                  number: 80

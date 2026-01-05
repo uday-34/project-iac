@@ -1,0 +1,13 @@
+awsRegion: ap-south-1
+
+# Optional: Secrets Manager secret name for DB password (plain string)
+# Example: db-password
+dbSecretName: ""
+
+# ClusterSecretStore configuration
+storeName: aws-secretsmanager
+externalSecretsNamespace: external-secrets
+externalSecretsServiceAccountName: external-secrets
+
+dbKubernetesSecretName: keycloak-db
+refreshInterval: 1h

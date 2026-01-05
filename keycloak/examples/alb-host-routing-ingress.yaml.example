@@ -1,0 +1,44 @@
+# Example: ALB Ingress with host-based routing.
+#
+# Recommended for Keycloak in production:
+#   https://keycloak.demo.com
+# rather than:
+#   https://demo.com/keycloak
+#
+# Notes:
+# - Host-based routing needs DNS (Route53/other) OR a local hosts entry + Host header.
+# - TLS with ACM also needs a real domain + validated ACM certificate.
+#
+# Apply:
+#   kubectl apply -f alb-host-routing-ingress.yaml.example
+#
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: keycloak-host
+  namespace: keycloak
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+
+    # HTTP only (good for initial testing without a domain/cert):
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+
+    # TLS later with ACM (requires a real domain + validated cert):
+    # alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
+    # alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:REGION:ACCOUNT:certificate/xxxx
+    # alb.ingress.kubernetes.io/ssl-redirect: '443'
+
+spec:
+  rules:
+    - host: keycloak.demo.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: keycloak-http
+                port:
+                  name: http

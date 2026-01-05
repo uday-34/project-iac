@@ -1,0 +1,9 @@
+# Example S3 backend config for the foundation stack
+bucket         = "demo-prod-eks-state-tf"
+key            = "prod/foundation/terraform.tfstate"
+region         = "ap-south-1"
+profile        = "demo"
+use_lockfile   = true
+# Legacy (deprecated by Terraform): DynamoDB locking
+# dynamodb_table = "terraform-locks"
+encrypt        = true

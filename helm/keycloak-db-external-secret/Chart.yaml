@@ -1,0 +1,6 @@
+apiVersion: v2
+name: keycloak-db-external-secret
+description: External Secrets resources for Keycloak DB password
+type: application
+version: 0.1.0
+appVersion: "1"

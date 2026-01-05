@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kcdb
+  namespace: {{ .Release.nameSpace }}
+spec:
+  backoffLimit: 5
+  ttlSecondsAfterFinished: 120
+  template:
+    spec:
+      containers:
+      - name: secondb
+        image: bitnami/postgresql:latest
+        command:
+          - bash
+          - -c
+        args: ["-h", "{{ .Values.rds_hostname }}", "-p", "{{ .Values.rds_port }}", "-U", "{{ .Values.rds_username }}", "keycloak" ]
+        env:
+        - name: PGPASSWORD
+          value: {{ .Values.rds_password }}
+      restartPolicy: Never

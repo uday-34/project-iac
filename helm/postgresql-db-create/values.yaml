@@ -1,0 +1,14 @@
+# Default values for basic-cluster-configuration.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+rds_hostname:
+rds_port:
+rds_username:
+rds_password:
+rds_existing_secret: ""
+rds_existing_secret_key: "password"
+provider:
+
+# sonarDb:
+kcDb:

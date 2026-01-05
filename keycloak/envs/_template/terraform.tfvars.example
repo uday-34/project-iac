@@ -1,0 +1,27 @@
+name         = "my-project"
+stage        = "dev"
+namespace    = "deal"
+region       = "ap-south-1"
+profile_name = "your-aws-profile"
+
+enabled = true
+
+# Foundation remote state
+foundation_state_bucket = "your-tfstate-bucket"
+foundation_state_key    = "yourenv/foundation.tfstate"
+
+cloudProvider   = "AWS"
+certificate_arn = "arn:aws:acm:REGION:ACCOUNT:certificate/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+clusterbaseURL  = "auth.example.com"
+
+# keycloak_admin_password = "your-strong-password" # if empty, Terraform generates one
+storage_class_name   = "gp2"
+
+postgres_storage_encrypted = true
+kms_key_id = ""
+keyclock_postgres_multi_az = false
+
+# Optional: only if pulling from a private ECR
+enable_ecr_authentication = false
+# ecr_access_key = "REPLACE_ME"
+# ecr_secret_key = "REPLACE_ME"
